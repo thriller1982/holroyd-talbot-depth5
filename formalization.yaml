@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
   name: "The Holroyd–Talbot star bound for uniform spiders of depth five"
-  description: "Uniform spiders with m arms of five edges; full non-strict interval 1 ≤ r ≤ m; any fixed leaf."
+  description: "Let S be a spider with m ≥ 1 arms, each of length five edges. For every integer r with 1 ≤ r ≤ m, including r = m, every pairwise intersecting family of independent r-sets in S has cardinality at most that of the complete star at any fixed leaf at the end of an arm. The complete star consists of all independent r-sets containing that leaf and attains the bound."
   authors:
     - name: "thriller1982"
       github: "thriller1982"
