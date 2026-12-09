@@ -9,6 +9,8 @@ Let $T_m$ consist of $m\ge1$ five-edge paths sharing only their centre. The mini
 - [English paper](paper/paper-en.pdf) · [中文论文](paper/paper-zh.pdf) · [完整证明](PROOF.md)
 - [文献查新](LITERATURE-AUDIT.md) · [审查](REVIEW.md) · [复验记录](BUILD-RESULTS.md)
 
+**Cite v1.0.0 / 引用：** [Zenodo DOI 10.5281/zenodo.24989498](https://doi.org/10.5281/zenodo.24989498) · [GitHub Release](https://github.com/thriller1982/holroyd-talbot-depth5/releases/tag/v1.0.0). The release ZIP is immutable; only the citation files on main were updated after publication.
+
 ## Proof and attribution
 
 After two coordinate compressions, two centre-containing traces need not omit a common arm. They have total rank at most $2m-2$, so at least one of the $2m$ endpoint labels is absent from both. This permits a weight-preserving-or-increasing centre shift. The rooted and centre-free terms then reach the same fixed leaf star by different middle-vertex eliminations. In the centre-free part the trace-conflict graph is bipartite; adding the erased traces of its heavier side increases the weight unless there are no conflict edges. The machine proof uses the global bipartition over all nonisolated vertices, which is equivalent to summing the component argument.

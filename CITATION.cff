@@ -16,3 +16,6 @@ keywords:
   - Lean 4
 version: 1.0.0
 abstract: "A proof of the non-strict Holroyd–Talbot bound for depth-five uniform spiders at every rank from one through the number of arms, with exact fixed-leaf-star counts and an Init-only Lean formalization."
+doi: "10.5281/zenodo.24989498"
+repository-code: "https://github.com/thriller1982/holroyd-talbot-depth5"
+url: "https://doi.org/10.5281/zenodo.24989498"
