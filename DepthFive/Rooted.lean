@@ -1,5 +1,9 @@
-import DepthFive.Completion
-import DepthFive.Shift
+module
+
+public import DepthFive.Completion
+public import DepthFive.Shift
+
+@[expose] public section
 
 namespace DepthFive
 open PairSeat

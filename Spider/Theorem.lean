@@ -1,8 +1,12 @@
-import Spider.Graph
-import DepthFive.CrossCentre
-import DepthFive.TagBridge
-import DepthFive.EndpointBounds
-import DepthFive.StarCoefficient
+module
+
+public import Spider.Graph
+public import DepthFive.CrossCentre
+public import DepthFive.TagBridge
+public import DepthFive.EndpointBounds
+public import DepthFive.StarCoefficient
+
+@[expose] public section
 
 namespace DepthFive
 
@@ -33,7 +37,7 @@ theorem unrooted_leaf_bound {F : List (Trace m)} (hF : F.Nodup) {r : Nat} (hr : 
   have hg : WeightedGood traceMeets (MidClean []) (unrootedWeight r) G := by
     refine ⟨nodup_select hF _,?_,?_⟩
     · intro P hP
-      exact ⟨fun _ h => False.elim (List.not_mem_nil _ h),(mem_select.mp hP).2⟩
+      exact ⟨fun _ h => False.elim (List.not_mem_nil h),(mem_select.mp hP).2⟩
     · intro P hP Q hQ
       exact hi P (mem_select.mp hP).1 Q (mem_select.mp hQ).1
   obtain ⟨H,hH,hW⟩ := unrooted_eliminate hr hg

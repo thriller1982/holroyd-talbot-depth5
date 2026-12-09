@@ -1,5 +1,9 @@
-import DepthFive.Centre
-import DepthFive.WeightedErase
+module
+
+public import DepthFive.Centre
+public import DepthFive.WeightedErase
+
+@[expose] public section
 
 namespace DepthFive
 open PairSeat

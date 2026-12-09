@@ -1,5 +1,9 @@
-import DepthFive.Trace
-import DepthFive.Binomial
+module
+
+public import DepthFive.Trace
+public import DepthFive.Binomial
+
+@[expose] public section
 
 namespace DepthFive
 open PairSeat

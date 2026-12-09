@@ -1,5 +1,9 @@
-import DepthFive.Completion
-import Paired.Bound
+module
+
+public import DepthFive.Completion
+public import Paired.Bound
+
+@[expose] public section
 
 namespace DepthFive
 open PairSeat

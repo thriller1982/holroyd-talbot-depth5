@@ -1,4 +1,8 @@
-import Paired.FullBound
+module
+
+public import Paired.FullBound
+
+@[expose] public section
 
 namespace DepthFive
 open PairSeat

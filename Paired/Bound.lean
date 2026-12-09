@@ -1,4 +1,8 @@
-import Paired.OrbitCounting
+module
+
+public import Paired.OrbitCounting
+
+@[expose] public section
 
 namespace PairSeat
 
@@ -35,4 +39,3 @@ theorem pure_paired_ratio {F : List (Config m)} {A : Config m}
   simpa [seats, Nat.mul_comm] using h
 
 end PairSeat
-

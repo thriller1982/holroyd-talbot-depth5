@@ -1,6 +1,10 @@
-import DepthFive.Rooted
-import DepthFive.LiftBridge
-import DepthFive.PairMass
+module
+
+public import DepthFive.Rooted
+public import DepthFive.LiftBridge
+public import DepthFive.PairMass
+
+@[expose] public section
 
 namespace DepthFive
 

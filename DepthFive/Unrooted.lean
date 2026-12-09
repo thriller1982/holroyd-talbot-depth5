@@ -1,7 +1,11 @@
-import DepthFive.Trace
-import DepthFive.Binomial
-import DepthFive.Shift
-import DepthFive.WeightedErase
+module
+
+public import DepthFive.Trace
+public import DepthFive.Binomial
+public import DepthFive.Shift
+public import DepthFive.WeightedErase
+
+@[expose] public section
 
 namespace DepthFive
 

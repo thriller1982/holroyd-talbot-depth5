@@ -1,5 +1,9 @@
-import DepthFive.GraphShift
-import DepthFive.Trace
+module
+
+public import DepthFive.GraphShift
+public import DepthFive.Trace
+
+@[expose] public section
 
 namespace DepthFive
 open Spider
@@ -235,10 +239,10 @@ theorem finish {A B : Config m} (hiA : A.Independent) (hiB : B.Independent)
     have hc : m ≤ i.val := hvA.1
     exact False.elim ((Nat.not_le_of_lt i.isLt) hc)
   | c i =>
-    exact .inr ⟨.middle i,by simpa [onTrace,project] using hvA,by simpa [onTrace,project] using hvB⟩
+    exact .inr ⟨.middle i,by simpa [onTrace,project,seen,Has] using hvA,by simpa [onTrace,project,seen,Has] using hvB⟩
   | d i => exact False.elim hvA
   | leaf i =>
-    exact .inr ⟨.right i,by simpa [onTrace,project] using hvA,by simpa [onTrace,project] using hvB⟩
+    exact .inr ⟨.right i,by simpa [onTrace,project,seen,Has] using hvA,by simpa [onTrace,project,seen,Has] using hvB⟩
 
 end CrossCentre
 

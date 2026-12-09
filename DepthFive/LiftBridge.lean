@@ -1,6 +1,10 @@
-import DepthFive.Unrooted
-import DepthFive.EndpointCompletion
-import DepthFive.EndModel
+module
+
+public import DepthFive.Unrooted
+public import DepthFive.EndpointCompletion
+public import DepthFive.EndModel
+
+@[expose] public section
 
 namespace DepthFive
 open PairSeat
@@ -14,7 +18,7 @@ theorem middleFibre_nil (P Q : Trace m) : MiddleFibre [] P Q ↔ P = Q := by
   · intro h
     funext i
     obtain ⟨hl,hr⟩ := h.1 i
-    have hm := h.2 i (List.not_mem_nil i)
+    have hm := h.2 i (by simp)
     rcases hp : P i with ⟨a,c,l⟩
     rcases hq : Q i with ⟨u,v,w⟩
     simp only [hp,hq] at hl hr hm

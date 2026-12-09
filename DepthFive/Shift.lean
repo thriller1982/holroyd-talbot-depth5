@@ -1,4 +1,8 @@
-import Paired.Counting
+module
+
+public import Paired.Counting
+
+@[expose] public section
 
 namespace DepthFive
 open PairSeat

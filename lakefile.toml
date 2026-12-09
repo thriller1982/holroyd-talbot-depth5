@@ -1,0 +1,23 @@
+name = "HolroydTalbotDepthFive"
+version = "1.0.0"
+defaultTargets = ["Solution"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Spider"
+globs = ["Spider.+"]
+
+[[lean_lib]]
+name = "Paired"
+globs = ["Paired.+"]
+
+[[lean_lib]]
+name = "DepthFive"
+globs = ["DepthFive.+"]

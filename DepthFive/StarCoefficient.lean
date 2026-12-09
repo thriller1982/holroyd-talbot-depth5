@@ -1,4 +1,8 @@
-import DepthFive.EndpointCompletion
+module
+
+public import DepthFive.EndpointCompletion
+
+@[expose] public section
 
 namespace DepthFive
 open PairSeat

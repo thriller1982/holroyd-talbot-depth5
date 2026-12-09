@@ -1,4 +1,8 @@
-import Paired.Enumeration
+module
+
+public import Paired.Enumeration
+
+@[expose] public section
 
 namespace Spider
 open PairSeat

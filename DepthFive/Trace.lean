@@ -1,4 +1,8 @@
-import Spider.Model
+module
+
+public import Spider.Model
+
+@[expose] public section
 
 namespace DepthFive
 open PairSeat

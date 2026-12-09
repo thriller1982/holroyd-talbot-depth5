@@ -1,5 +1,9 @@
+module
+
 /- Adapted in part from holroyd-talbot-depth4 (thriller1982, MIT). -/
-import Spider.Model
+public import Spider.Model
+
+@[expose] public section
 
 namespace Spider
 open Config PairSeat

@@ -1,4 +1,8 @@
-import Init
+module
+
+public import Init
+
+@[expose] public section
 
 /-!
 Signed binomial coefficients. This includes the support and strict monotonicity
