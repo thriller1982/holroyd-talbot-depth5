@@ -1,0 +1,638 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\hypersetup{
+  pdftitle={The Holroyd--Talbot star bound for depth-five uniform spiders},
+  pdfauthor={thriller1982}
+}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Om}{\Omega}
+\newcommand{\coef}[1]{[x^{#1}]}
+\title{The Holroyd--Talbot star bound for depth-five uniform spiders}
+\author{thriller1982\\
+  \href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(T_m\) be the tree formed by identifying one endpoint of each of \(m\)
+five-edge paths. We prove that, throughout the non-strict Holroyd--Talbot
+range \(1\le r\le m\), a star of independent \(r\)-sets at any specified leaf
+has maximum size among all intersecting families. When two projected traces
+have no common empty arm, a common missing endpoint label still allows
+the centre to be removed, including at the boundary \(r=m\). Separate
+weighted arguments for the two centre states give the two terms in the
+exact size of the same leaf star. The centre-free argument also gives
+the fixed-endpoint star bound for the disjoint union of \(m\) five-vertex
+paths in the same range.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Holroyd--Talbot conjecture; Erd\H{o}s--Ko--Rado theorem;
+spiders; weighted compression; independent sets.\\
+\textbf{MSC 2020.} 05D05 (primary); 05C69, 05C05 (secondary).
+
+\section{Statement and scope}
+
+For a graph \(G\), write \(\ind_r(G)\) for its independent \(r\)-sets
+and \(\ind_r(G;v)\) for the subfamily containing \(v\). A family is
+intersecting if every two members meet, including a member paired with
+itself. At positive ranks this agrees with the usual requirement on
+distinct members. Let \(\mu(G)\) be the smallest size of an independent
+set that is maximal under inclusion. The non-strict Holroyd--Talbot
+conjecture~\cite{HT} says that, when \(1\le r\le\mu(G)/2\), some star
+maximises the size of an intersecting subfamily of \(\ind_r(G)\).
+
+The arms of \(T_m\) are
+\(o-a_i-b_i-c_i-d_i-\ell_i\), for \(1\le i\le m\); they share only \(o\).
+We include \(m=1,2\), when the graph is a path. We write \(P_j\) for the
+path on \(j\) vertices and \(P_j(x)=\sum_{A\in\ind(P_j)}x^{|A|}\)
+for its independence polynomial, where the empty set is included.
+Coefficients with negative indices are zero.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{0.95pt}
+\begin{picture}(320,86)
+\put(28,38){\circle*{5}}
+\put(19,22){\makebox(14,12){\(o\)}}
+\put(28,38){\line(1,0){250}}
+\put(78,38){\circle*{5}}
+\put(128,38){\circle*{5}}
+\put(178,38){\circle*{5}}
+\put(228,38){\circle*{5}}
+\put(278,38){\circle*{5}}
+\put(69,19){\makebox(18,12){\(a_i\)}}
+\put(119,19){\makebox(18,12){\(b_i\)}}
+\put(169,19){\makebox(18,12){\(c_i\)}}
+\put(219,19){\makebox(18,12){\(d_i\)}}
+\put(269,19){\makebox(18,12){\(\ell_i\)}}
+\put(28,38){\line(1,1){25}}
+\put(53,63){\line(1,0){21}}
+\put(84,58){\makebox(0,12)[l]{other arms meet this arm only at \(o\)}}
+\end{picture}
+\caption{A five-edge arm. The intermediate trace labels in one arm are
+\(a_i,c_i,\ell_i\); the final paired endpoints are \(a_i,\ell_i\).}
+\label{fig:arm}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let \(m\ge1\) and \(1\le r\le m\). For any intersecting
+\(\F\subseteq\ind_r(T_m)\) and any fixed leaf \(\ell_i\),
+\[
+|\F|\le |\ind_r(T_m;\ell_i)|
+=\coef{r-1}P_3(x)P_5(x)^{m-1}
+ +\coef{r-2}P_2(x)P_4(x)^{m-1}.
+\]
+The bound is attained by this star, and \(\mu(T_m)=2m\).
+\end{theorem}
+
+\paragraph{The rank range.}
+An independent set is inclusion-maximal exactly when it dominates all
+vertices. If \(o\) is selected, no \(a_i\) is selected. The four vertices
+\(b_i,c_i,d_i,\ell_i\) in each arm must be dominated by at least two
+vertices on that arm, since a single vertex of the four-vertex path
+dominates at most three. If \(o\) is not selected, the same observation
+applied to the five-vertex path again forces at least two vertices per
+arm. Choosing \(a_i,d_i\) for every \(i\) gives a dominating independent
+set of size \(2m\), proving \(\mu(T_m)=2m\).
+At \(r=1\) an intersecting family has size at most one, and the formula
+equals one. For \(r\ge2\) it suffices to bound the family by the
+\(\ell_1\) star because permuting arms permutes the leaves.
+The proof of that bound occupies Sections~\ref{sec:compression}--\ref{sec:wzero};
+Section~\ref{sec:end} evaluates it.
+
+\section{Weighted compression and paired endpoint layers}
+\label{sec:compression}
+
+Let \(u,v\) be different ground-set elements. In a family, simultaneously
+replace each eligible set \(A\) containing \(u\) and missing \(v\) by
+\(A-u+v\) if the image is not in the original family.
+Here \(A-u+v=(A\setminus\{u\})\cup\{v\}\).
+In each use below, the replacement is legal whenever \(u\in A\) and
+\(v\notin A\) in the family on which it is performed.
+The replacement can be inverted on its images, and moved images are
+not old members, so the cardinality is unchanged. For nonnegative
+weights, the total weight is nondecreasing if every moved image has
+weight at least that of its source.
+
+The compression preserves intersection. Two moved images contain \(v\);
+two unchanged members still meet. If \(A-u+v\) is disjoint from a
+retained member \(B\), their old intersection could only be \(u\) and
+\(B\) must miss \(v\). Thus \(B-u+v\) was already present, and that set
+misses \(A\), a contradiction. When a nontrivial operation decreases a
+nonnegative integer potential, iterating the desired operations reaches
+a family stable under all of them. In such a family each legal image of
+an eligible member is present.
+
+\begin{lemma}[Paired endpoints]\label{lem:paired}
+Pair \(2n\) endpoints into \(n\) pairs. Let \(\Om_{d,s}\) consist of
+the sets taking both endpoints of exactly \(d\) pairs and one endpoint
+each from \(s\) other pairs. If \(1\le k=2d+s\le n\), any intersecting
+subfamily of this layer occupies at most the proportion \(k/(2n)\).
+The proportion of the layer containing one fixed endpoint is also
+\(k/(2n)\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(N\) positions form a circle and \(1\le h\le N/2\).
+A pairwise intersecting collection of length-\(h\) circular intervals
+has at most \(h\) members. If nonempty, orient an interval in the
+collection so that it starts at \(0\). Other possible starts are
+\(1,\ldots,h-1\) and \(-1,\ldots,-(h-1)\) modulo \(N\);
+for each \(1\le j<h\) the starts \(j\) and \(j-h\) give disjoint
+intervals. At most one of each of these \(h-1\) pairs can be used.
+
+For even \(k=2q\), arrange \(n\) slots on a circle, each with positions
+\(+_i,-_i\). Pair \(+_i\) with \(-_{i+s/2}\), indices modulo \(n\).
+A window of \(q\) consecutive slots contains \(2q\) positions. Writing
+\(u=s/2\), it contains \(q-u=d\) complete pairs: the forward offset
+\(u\) gives these pairs, and the backward wrap offset \(n-u\ge q\)
+cannot give another pair. Of the \(n\) windows an intersecting
+subcollection has at most \(q\), by the preceding observation.
+
+For odd \(k\), take a circle of \(2n\) individual positions. Pair each
+even position \(i\) with the odd position \(i+s\), modulo \(2n\).
+A window of \(k\) consecutive positions contains \(d\) pairs. Indeed the
+first \(k-s=2d\) places of the window contain exactly \(d\) even
+positions with their partners in the window, while a backward wrap
+across a distance \(2n-s\ge k\) cannot contribute. At most \(k\) of
+the \(2n\) windows can belong to an intersecting family.
+
+In either configuration apply a uniformly random permutation of
+pairs and independent uniform flips inside the pairs. The resulting
+distribution of any one window is uniform on the layer, because the
+group acts transitively on it. Taking the expectation of the number
+of windows in a given intersecting family gives the required bound
+from \(q/n=k/(2n)\) or \(k/(2n)\), respectively. The same group acts
+transitively on the \(2n\) endpoints; counting incidences with the
+\(k\)-sets gives the asserted fixed-endpoint proportion.
+\end{proof}
+
+The layer bound is already given in the full range \(1\le2d+s\le n\)
+by Nagy~\cite[Theorem~4]{Nagy}, which covers every layer used here;
+Fuentes and Kamat~\cite[Theorems~2--3]{FK} introduced the earlier
+matching-layer comparison and a cyclic proof for part of the range.
+We include a self-contained argument because the layer estimate is
+used for two different weights, not as a claimed new extremal result
+about matchings.
+
+\section{Erasing the centre with a common missing endpoint}
+\label{sec:centre}
+
+Start with \(\F\subseteq\ind_r(T_m)\), intersecting, and \(r\ge2\).
+First compress \(d_i\to\ell_i\) for every arm until stable. Replacing
+\(d_i\) by \(\ell_i\) is legal since \(\ell_i\) has only neighbour
+\(d_i\). The number of selected leaves across the family increases
+with each move and is bounded, so the operation terminates. Now erase
+all \(d_i\) in the projection, retaining \(o\). If two projected sets
+were disjoint, the sources could meet only at \(d_i\)'s. In one source,
+replace those common \(d_i\)'s one by one by the corresponding
+\(\ell_i\)'s. Each image is present by stability, and the other source
+cannot contain any of the new leaves because it contains the
+corresponding \(d_i\)'s. At the end the sources would be disjoint.
+Thus the projection is intersecting, even for repeated sources.
+
+Next process each arm once. In the subfamily not containing \(o\),
+compress \(b_i\to a_i\), which is legal since \(a_i\) is adjacent
+only to \(o\) and \(b_i\). In the updated projection, erase the
+unrooted \(b_i\) and rename rooted \(b_i\) as \(a_i\).
+All other labels are treated as before. To check that this step
+preserves the intersection of projections, compare two new
+members and their old sources. If both were rooted, the same
+renaming is applied to both. If both moved, the resulting traces
+share \(a_i\). Otherwise, if two new projections are disjoint,
+the old projected intersection is precisely \(\{b_i\}\):
+other common labels persist. There must be a retained unrooted
+source containing \(b_i\). In the case of one rooted member, a
+moved unrooted member would meet it at the new \(a_i\), so the
+unrooted member had to be retained. By the compression rule its
+image was in the old family. The other old source contains \(b_i\)
+and misses \(a_i\), including in the old projection for this arm.
+Thus the retained source's image is disjoint in the old projection
+from the other old source, a contradiction. This also covers
+projections of the same member.
+
+Put \(\E=\{a_i,c_i,\ell_i:1\le i\le m\}\).
+After all arms have been processed, the projection is \(P\) or
+\(\{o\}\cup P\) for a subset \(P\) of \(\E\). On a rooted trace
+\(a_i\) is a label for the original \(b_i\); on an unrooted trace it
+represents the original \(a_i\). Write
+\[
+B(P)=|\{i:P\cap\{a_i,c_i\}=\varnothing\}|,\qquad
+D(P)=|\{i:P\cap\{c_i,\ell_i\}=\varnothing\}|.
+\]
+The exact numbers of independent \(r\)-set completions of the two
+types of trace are
+\begin{align}
+w_0(P)&=\binom{B(P)+D(P)}{r-|P|},\label{eq:w0}\\
+w_1(P)&=\mathbf 1_{\{\text{no arm has both }a_i,c_i\text{ in }P\}}
+                    \binom{D(P)}{r-1-|P|}.\label{eq:w1}
+\end{align}
+We use \(\binom hk=0\) for \(k<0\) or \(k>h\). For \(w_0\),
+the allowed \(b_i\)'s and \(d_i\)'s form \(B(P)+D(P)\) mutually
+nonadjacent optional vertices. For \(w_1\), the actual \(b_i\) cannot
+coexist with \(c_i\) in its arm. Once \(o\) has been added and this
+condition holds, only the \(D(P)\) optional \(d_i\)'s remain.
+Consequently the sum of the weights of the distinct projected
+members is at least \(|\F|\).
+
+On the positive-weight ground set, compress the label \(o\) toward
+each of the \(2m\) endpoint labels \(a_i,\ell_i\). For a source
+\(\{o\}\cup P\) of positive weight the binomial lower index in either
+its weight or its image's weight is \(r-1-|P|\).
+Also \(|P|\le r-1\le m-1\), so \(B(P)\ge1\).
+Adding a missing \(a_i\) leaves \(D\) unchanged, and the image
+still has \(B\ge0\). Adding a missing \(\ell_i\) leaves \(B\)
+unchanged and loses at most one from \(D\). In either case
+\(B+D\) for the unrooted image is at least \(D(P)\) for the
+source; the move is therefore legal and nondecreasing in weight.
+Each move strictly decreases the number of rooted projections,
+so all these endpoint shifts can be made stable.
+
+Erase \(o\) and merge duplicates, obtaining \(\K\).
+If two traces \(P,Q\) were disjoint, both original projected
+members must contain \(o\). At most \(2(r-1)\le2m-2\) endpoint
+labels occur in \(P\cup Q\), so some endpoint \(v\) is missing
+from both. Then \(P\cup\{v\}\) is present by stability and misses
+\(\{o\}\cup Q\), a contradiction. In particular \(\K\) is
+intersecting. This step uses a missing \emph{endpoint}, not a
+common empty arm; it remains valid at \(r=m\). For example, when
+\(m=r=3\), the two hypothetical rooted projections
+\(\{o,\ell_2,a_3\}\) and \(\{o,\ell_1,\ell_3\}\) occupy all three
+arms together, but both miss \(a_1\). Stability would force
+\(\{a_1,\ell_2,a_3\}\), which misses the second projection.
+Since an unrooted and a rooted projection of the same trace retain
+their distinct weights in the bound, we have
+\begin{equation}\label{eq:split}
+|\F|\le \sum_{P\in\K}w_0(P)+\sum_{P\in\K}w_1(P).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{0.9pt}
+\begin{picture}(345,85)
+\put(0,60){\makebox(84,15)[l]{\(\{o\}\cup P\)}}
+\put(85,67){\vector(1,0){40}}
+\put(135,60){\makebox(80,15)[l]{\(P\), weight \(w_1\)}}
+\put(221,67){\vector(1,0){43}}
+\put(273,60){\makebox(72,15)[l]{shift \(c_i\to a_i\)}}
+\put(0,22){\makebox(84,15)[l]{\(P\), no centre}}
+\put(85,29){\vector(1,0){40}}
+\put(135,22){\makebox(80,15)[l]{\(P\), weight \(w_0\)}}
+\put(221,29){\vector(1,0){43}}
+\put(273,22){\makebox(72,15)[l]{conflict graph}}
+\end{picture}
+\caption{After erasing \(o\), the two weights are bounded separately
+but both are counted at the same final endpoint \(\ell_1\).}
+\label{fig:weights}
+\end{figure}
+
+\section{The centre-containing term}
+
+Restrict \(\K\) to its positive \(w_1\) members. Compress \(c_i\to a_i\)
+on every arm until stable. In a positive-weight trace containing
+\(c_i\), \(a_i\) is absent by \eqref{eq:w1}. After replacing \(c_i\)
+by \(a_i\) the indicator condition still holds, \(D(P)\) cannot
+decrease, and the rank of the trace is unchanged. Thus weight
+cannot decrease. The number of \(c_i\) labels decreases with
+each move.
+
+Erase all \(c_i\). If two traces now missed each other, their
+old sources could meet only at \(c_i\)'s. Replace each common
+\(c_i\) in one source by \(a_i\), one at a time; the operation
+is forced into the stable family and the other source cannot
+contain the respective \(a_i\)'s. The resulting source would
+be disjoint from the other. The final endpoint traces are
+therefore intersecting.
+
+The total weight of the former traces over any fixed endpoint
+trace of layer \(\Om_{d,s}\), \(k=2d+s\), is at most the total
+number of rooted completions for that trace:
+\begin{equation}\label{eq:w1layer}
+\coef{r-1-k}(1+2x)^{m-d-s}(1+x)^s.
+\end{equation}
+This follows by counting over all possible traces in the fibre.
+On an empty pair the available extras \(c_i,d_i\) are adjacent;
+on a single pair precisely one is available; on a double pair
+neither is available. The layer weight is constant.
+Since positive-weight nonempty traces have \(1\le k\le r-1\),
+Lemma~\ref{lem:paired} bounds the sum, layer by layer, by the
+number of completions at one fixed endpoint. Taking \(\ell_1\)
+gives
+\begin{equation}\label{eq:w1bound}
+\sum_{P\in\K}w_1(P)\le
+ |\{A\in\ind_r(T_m;\ell_1):o\in A\}|.
+\end{equation}
+
+\section{The centre-free term}
+\label{sec:wzero}
+
+For \(J\subseteq\{c_1,\ldots,c_m\}\), let
+\[
+W_J(P)=\sum_{Z\subseteq J} w_0(P\cup Z),\qquad P\subseteq\E\setminus J .
+\]
+This is the weight after merging fibres over the erased labels \(J\).
+We show that removing another \(c_i\) cannot decrease the largest
+\(W_J\)-weight of an intersecting family.
+
+\subsection{Two weight comparisons}
+
+Assume initially \(c_i\in P\) and \(w_0(P)>0\).
+Let \(k=r-|P|\) and \(H=B(P)+D(P)\).
+If a same-arm endpoint \(v\in\{a_i,\ell_i\}\) is missing,
+replacing \(c_i\) by \(v\) preserves the lower binomial index
+and does not decrease the upper index: \(c_i\) had already
+blocked both optional positions on that arm. Thus this weight
+cannot decrease.
+
+Deleting \(c_i\) strictly increases the weight. To see this,
+let \(L=2m-H\) be the number of blocked optional positions.
+Each middle label blocks at most two, and each endpoint at
+most one, so
+\begin{equation}\label{eq:slack}
+H-2k=2(m-r)+2|P|-L\ \ge\
+|P\cap\{a_j,\ell_j:1\le j\le m\}|.
+\end{equation}
+If both endpoints on arm \(i\) are present as well as \(c_i\),
+that arm contributes \(4\) to \(2|P|-L\); all other
+contributions are nonnegative. Then \(H\ge 2k+4\).
+
+Deleting \(c_i\) increases the lower index to \(k+1\).
+If arm \(i\) has neither endpoint, two optional positions become
+available, and choosing one of the two gives at least
+\(2\binom Hk>\binom Hk\) completions.
+If the arm has one endpoint, one position becomes available.
+Equation~\eqref{eq:slack} gives \(H\ge2k+1\), so
+\(\binom{H+1}{k+1}=\binom Hk+\binom{H}{k+1}>\binom Hk\).
+If both endpoints are present, there is no new position;
+\(H\ge2k+4\) gives
+\(\binom{H}{k+1}/\binom{H}{k}=(H-k)/(k+1)>1\).
+We have proved the strict comparison in every case:
+\begin{equation}\label{eq:strict}
+w_0(P\setminus\{c_i\})>w_0(P)\quad\text{if }c_i\in P,\ w_0(P)>0.
+\end{equation}
+For a zero-weight source the new weight is nonnegative.
+Since \(c_i\notin J\), each comparison applies to the term
+with the same \(Z\subseteq J\) before and after the operation.
+Thus endpoint replacement is nondecreasing for \(W_J\), and
+deletion is strictly increasing whenever \(W_J(P)>0\).
+
+\subsection{The disjointness graph of the traces}
+
+Take an intersecting family of maximum total \(W_J\)-weight;
+it exists on the finite ground set. Discard its zero-weight
+members. Make the two shifts \(c_i\to a_i\) and \(c_i\to\ell_i\)
+stable without reducing weight, using the number of copies of
+\(c_i\) as a decreasing potential. The singleton \(\{c_i\}\)
+cannot be present because stability would force the two disjoint
+singletons \(\{a_i\}\) and \(\{\ell_i\}\).
+
+On the members containing \(c_i\), join two when their
+\(c_i\)-erased traces are disjoint. The endpoint patterns of
+adjacent vertices are disjoint and together contain both
+endpoints of this arm. Indeed, if an endpoint is missing from
+both, shifting either source's \(c_i\) to it yields a member
+disjoint from the other source, contrary to stability.
+Hence their local endpoint patterns are complementary.
+The graph is bipartite, with the two sides distinguished by
+whether \(\ell_i\) is in the pattern.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{0.9pt}
+\begin{picture}(320,96)
+\put(35,76){\makebox(78,13){without \(\ell_i\)}}
+\put(211,76){\makebox(78,13){with \(\ell_i\)}}
+\put(35,50){\makebox(78,13){\(\varnothing\)}}
+\put(211,50){\makebox(78,13){\(\{a_i,\ell_i\}\)}}
+\put(35,20){\makebox(78,13){\(\{a_i\}\)}}
+\put(211,20){\makebox(78,13){\(\{\ell_i\}\)}}
+\put(113,56){\line(1,0){98}}
+\put(113,26){\line(1,0){98}}
+\end{picture}
+\caption{Only complementary local patterns can occur across a
+disjointness edge. A line indicates a permitted pair of patterns,
+not that every such pair of sets is adjacent.}
+\label{fig:bipartite}
+\end{figure}
+
+Suppose there is a component containing an edge.
+Let \(X,Y\) be its two sides, with \(X\) having at least
+as much total \(W_J\)-weight as \(Y\).
+Delete \(Y\) from the family, retain all other old members,
+and add \(P\setminus\{c_i\}\) for each \(P\in X\).
+These new members are nonempty and distinct. None was an
+old member: each \(P\in X\) has a neighbour in \(Y\)
+that is disjoint from \(P\setminus\{c_i\}\).
+
+The new family is intersecting. For an old member not containing
+\(c_i\), the intersection with \(P\) already avoids \(c_i\).
+For a retained member containing \(c_i\), it is either on
+the same side \(X\) or outside the component, so there is no
+disjointness edge to \(P\). If it is \(P\) itself, the nonempty
+trace meets it. Two new members meet because there is no edge
+within \(X\). The new weight is strictly greater:
+the added weight exceeds the original weight of \(X\) by
+\eqref{eq:strict} and its \(W_J\) consequence, while the
+deleted weight is at most the weight of \(X\).
+This contradicts maximality. Equivalently, one can take the
+bipartition of all vertices incident to an edge at once and
+perform the same exchange using its globally heavier side;
+isolated vertices then stay unchanged.
+
+The disjointness graph therefore has no edges. Erasing \(c_i\)
+from all members preserves intersection and nonemptiness.
+Merge duplicate traces and assign \(W_{J\cup\{c_i\}}\);
+the two contributions from fibres with and without \(c_i\)
+are both included, so the total weight is not smaller.
+Starting with \(J=\varnothing\), the maximum weight bounds
+\(\sum_{P\in\K}w_0(P)\), and applying this argument on all arms
+bounds it by an intersecting family of endpoint traces.
+
+\subsection{Final layer counts}
+
+On an empty endpoint pair the available extras form
+\(b_i-c_i-d_i=P_3\); on a single pair they form a \(P_2\);
+on a double pair only \(c_i\) is available. The total
+weight of a trace in \(\Om_{d,s}\), \(k=2d+s\), is thus
+\begin{equation}\label{eq:w0layer}
+\coef{r-k}P_3(x)^{m-d-s}P_2(x)^sP_1(x)^d .
+\end{equation}
+This coefficient is constant on the layer. The only relevant
+layers have \(1\le k\le r\le m\). By Lemma~\ref{lem:paired}
+the weighted sum on each intersecting layer is at most the
+total weight at a fixed endpoint. Again taking \(\ell_1\) gives
+\begin{equation}\label{eq:w0bound}
+\sum_{P\in\K}w_0(P)\le
+ |\{A\in\ind_r(T_m;\ell_1):o\notin A\}|.
+\end{equation}
+
+\section{Adding the two counts}
+\label{sec:end}
+
+Combining \eqref{eq:split}, \eqref{eq:w1bound} and
+\eqref{eq:w0bound} bounds \(|\F|\) by the full star at \(\ell_1\).
+For its exact size, first fix \(\ell_1\) and do not select \(o\).
+The remaining choices form \(P_3\) on arm \(1\) and \(P_5\)
+on each other arm. If \(o\) is also selected, they form \(P_2\)
+on the first arm and \(P_4\) on each other arm. This gives
+the two coefficients in Theorem~\ref{thm:main}, completing its
+proof. For explicit computation one can use
+\[
+\begin{aligned}
+ P_1(x)&=1+x,& P_2(x)&=1+2x,\\
+ P_3(x)&=1+3x+x^2,& P_4(x)&=1+4x+3x^2,\\
+ P_5(x)&=1+5x+6x^2+x^3.
+\end{aligned}
+\]
+The polynomial factors multiply because choices on different arms
+are independent once the centre state is fixed.
+
+\begin{corollary}[Disjoint five-vertex paths]
+For \(m\ge1\), the disjoint union \(mP_5\) has an extremal
+intersecting family of independent \(r\)-sets at any fixed
+endpoint, for \(1\le r\le m\). Its size is
+\(\coef{r-1}P_3(x)P_5(x)^{m-1}\).
+\end{corollary}
+
+\begin{proof}
+Regard the family on \(mP_5=T_m-o\) as entirely centre-free.
+The \(d_i\to\ell_i\) shifts and the \(b_i\to a_i\) projection
+in Section~\ref{sec:centre} yield an intersecting trace family
+with weight bounded only by \(w_0\); no centre projection is
+created. Apply \eqref{eq:w0bound}. Selecting a fixed endpoint
+leaves \(P_3\) in that component and \(P_5\) in every other
+one, giving the count. The endpoint star attains the bound.
+\end{proof}
+
+\section{Relation to prior work and reproducibility}
+
+Path bounds are classical~\cite{HST}; the results on the relevant
+unions of graph components with a singleton~\cite{BH} do not apply
+to the union \(mP_5\). The work of Feghali, Hurlbert and
+Kamat~\cite{FHK} treats disjoint paths of length two, i.e.,
+\(mP_3\), in the Holroyd--Talbot range \(r\le m/2\) for that
+graph. Results on depth-two claws and spiders with a one-edge
+arm also concern different graph classes~\cite{FJT,GMM}.
+Hurlbert and Kamat~\cite{HK} already showed that a largest
+vertex star in a spider has a leaf as centre; equality among
+the leaf stars of a uniform spider follows from symmetry.
+That ordering does not bound arbitrary intersecting families.
+
+Frankl and Hurlbert~\cite[Theorem~7]{FH} prove a sufficient
+range \(r\le \sqrt{(5m+1)\ln2}-(\ln2)/2\) for these spiders
+with a split vertex. The general hereditary-family result of
+Kupavskii~\cite[Theorem~1]{Kup} provides another sufficient
+range, but its hypotheses also do not extend to \(r=m\).
+Theorem~\ref{thm:main} treats the entire non-strict range,
+including the critical case. Hurlbert's survey~\cite[Problem~1(d)]{HS}
+asks about spiders in general and a link with disjoint paths.
+Its comparison for depth five uses \(mP_6\), not the
+\(mP_5\) obtained here by deleting \(o\). We do not claim
+that equivalence or a theorem for arbitrary spiders.
+Theorems for the previously archived depth-three, depth-four,
+and mixed three/four-edge classes~\cite{D3,D4,M34} do not imply
+the depth-five result.
+
+The companion project records its literature search,
+independent finite examples, and the audited Lean build
+separately. The intended formal graph theorem uses Lean 4's
+initial library only; build and axiom checks should be taken
+from the accompanying verification record. The forest corollary
+above is a mathematical consequence of the centre-free argument;
+it is not a claim about a separately checked Lean declaration.
+
+\paragraph{Acknowledgments and disclosure.}
+AI assistance was used while exploring the argument, preparing
+the manuscript and developing the formal verification.
+The manuscript supplies its mathematical reasoning independently
+of these tools; machine-checking statements refer to the audited
+Lean declarations and their checked assumptions, not to an
+automated guarantee of novelty or correctness of every informal
+statement. Project code is MIT-licensed. Papers and documentation
+are distributed under \href{https://creativecommons.org/licenses/by/4.0/}
+{CC BY 4.0}.
+
+\begin{thebibliography}{99}
+\bibitem{HT} F. C. Holroyd and J. Talbot.
+\newblock Graphs with the Erd\H{o}s--Ko--Rado property.
+\newblock \emph{Discrete Mathematics} 293 (2005), 165--176.
+\newblock \href{https://doi.org/10.1016/j.disc.2004.08.028}{DOI}.
+
+\bibitem{HST} F. C. Holroyd, C. Spencer and J. Talbot.
+\newblock Compression and Erd\H{o}s--Ko--Rado graphs.
+\newblock \emph{Discrete Mathematics} 293 (2005), 155--164.
+\newblock \href{https://doi.org/10.1016/j.disc.2004.08.041}{DOI}.
+
+\bibitem{BH} P. Borg and F. C. Holroyd.
+\newblock The Erd\H{o}s--Ko--Rado properties of various graphs containing singletons.
+\newblock \emph{Discrete Mathematics} 309 (2009), 2877--2885.
+\newblock \href{https://www.sciencedirect.com/science/article/pii/S0012365X0800472X}{Journal version}.
+
+\bibitem{FJT} C. Feghali, M. Johnson and D. Thomas.
+\newblock Erd\H{o}s--Ko--Rado theorems for a family of trees.
+\newblock \emph{Discrete Applied Mathematics} 236 (2018), 464--471.
+\newblock \href{https://arxiv.org/abs/1506.07741}{arXiv:1506.07741}.
+
+\bibitem{FHK} C. Feghali, G. Hurlbert and V. Kamat.
+\newblock An Erd\H{o}s--Ko--Rado theorem for unions of length 2 paths.
+\newblock \emph{Discrete Mathematics} 343 (2020), 112121.
+\newblock \href{https://doi.org/10.1016/j.disc.2020.112121}{DOI}.
+
+\bibitem{HK} G. Hurlbert and V. Kamat.
+\newblock On intersecting families of independent sets in trees.
+\newblock \emph{Discrete Applied Mathematics} 321 (2022), 4--9.
+\newblock \href{https://doi.org/10.1016/j.dam.2022.06.028}{DOI}.
+
+\bibitem{FH} P. Frankl and G. Hurlbert.
+\newblock On the Holroyd--Talbot conjecture for sparse graphs.
+\newblock \emph{Discrete Mathematics} 347 (2024), 113742.
+\newblock \href{https://doi.org/10.1016/j.disc.2023.113742}{DOI}.
+
+\bibitem{Kup} A. Kupavskii.
+\newblock Intersection theorems for uniform subfamilies of hereditary families.
+\newblock \href{https://arxiv.org/abs/2311.02246}{arXiv:2311.02246}.
+
+\bibitem{FK} M. M. Fuentes and V. Kamat.
+\newblock On intersecting families of subgraphs of perfect matchings.
+\newblock 2024 preprint, \href{https://arxiv.org/abs/2407.12289}{arXiv:2407.12289}.
+
+\bibitem{Nagy} D. T. Nagy.
+\newblock An Erd\H{o}s--Ko--Rado type theorem for subgraphs of perfect matchings.
+\newblock 2024 preprint, \href{https://arxiv.org/abs/2407.17455}{arXiv:2407.17455}.
+
+\bibitem{HS} G. Hurlbert.
+\newblock A survey of the Holroyd--Talbot conjecture.
+\newblock \href{https://arxiv.org/abs/2501.16144v4}{arXiv:2501.16144v4}, 2026.
+
+\bibitem{GMM} K. Gunderson, K. Meagher, J. Morris and V. R. T. Pantangi.
+\newblock Hilton--Milner theorem for the \(r\)-independent sets in a union of cliques.
+\newblock \href{https://arxiv.org/abs/2511.18785}{arXiv:2511.18785}, 2025.
+
+\bibitem{D3} thriller1982.
+\newblock The Holroyd--Talbot conjecture for depth-three uniform spiders.
+\newblock Zenodo, \href{https://doi.org/10.5281/zenodo.24973987}{DOI}.
+
+\bibitem{D4} thriller1982.
+\newblock The Holroyd--Talbot conjecture for depth-four uniform spiders.
+\newblock Zenodo, \href{https://doi.org/10.5281/zenodo.24979257}{DOI}.
+
+\bibitem{M34} thriller1982.
+\newblock The Holroyd--Talbot bound for spiders with three- and four-edge arms.
+\newblock Zenodo, \href{https://doi.org/10.5281/zenodo.24989041}{DOI}.
+\end{thebibliography}
+
+\end{document}
